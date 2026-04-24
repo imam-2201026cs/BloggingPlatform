@@ -122,7 +122,7 @@ export default function PostDetail() {
         )}
       </div>
 
-      {/* Comments Section */}
+
       <div className="comments-section">
         <h3 className="font-serif" style={{ fontSize: '1.3rem', marginBottom: '1.5rem' }}>
           Comments ({comments.length})

@@ -501,14 +501,12 @@ async function seed() {
     await mongoose.connect(MONGO_URI);
     console.log('✅ Connected to MongoDB\n');
 
-    // Clear existing data
     console.log('🗑️  Clearing existing data...');
     await Comment.deleteMany({});
     await Post.deleteMany({});
     await User.deleteMany({});
     console.log('✅ Database cleared\n');
 
-    // Create users (let the model's pre-save hook handle password hashing)
     console.log('👥 Creating users...');
     const createdUsers = [];
     for (const userData of users) {
@@ -518,7 +516,6 @@ async function seed() {
     }
     console.log(`\n✅ ${createdUsers.length} users created\n`);
 
-    // Create posts
     console.log('📝 Creating posts...');
     const userIds = createdUsers.map((u) => u._id);
     const postsData = getPosts(userIds);
@@ -526,7 +523,6 @@ async function seed() {
     createdPosts.forEach((p) => console.log(`   ✔ Created post: "${p.title}"`));
     console.log(`\n✅ ${createdPosts.length} posts created\n`);
 
-    // Create comments
     console.log('💬 Creating comments...');
     const postIds = createdPosts.map((p) => p._id);
     const commentsData = getComments(postIds, userIds);

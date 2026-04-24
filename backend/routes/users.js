@@ -4,7 +4,7 @@ import { protect, authorize } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Admin: get all users
+
 router.get('/', protect, authorize('admin'), async (req, res) => {
   try {
     const users = await User.find().select('-password').sort({ createdAt: -1 });
@@ -14,7 +14,7 @@ router.get('/', protect, authorize('admin'), async (req, res) => {
   }
 });
 
-// Admin: update user role
+
 router.put('/:id/role', protect, authorize('admin'), async (req, res) => {
   try {
     const { role } = req.body;

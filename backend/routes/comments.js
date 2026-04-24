@@ -4,7 +4,7 @@ import { protect, authorize } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// GET comments for a post
+
 router.get('/post/:postId', async (req, res) => {
   try {
     const comments = await Comment.find({ post_id: req.params.postId })
@@ -16,7 +16,7 @@ router.get('/post/:postId', async (req, res) => {
   }
 });
 
-// ADD comment (any logged-in user)
+
 router.post('/', protect, async (req, res) => {
   try {
     const { post_id, comment_text } = req.body;
@@ -35,7 +35,7 @@ router.post('/', protect, async (req, res) => {
   }
 });
 
-// DELETE comment (comment owner or admin)
+
 router.delete('/:id', protect, async (req, res) => {
   try {
     const comment = await Comment.findById(req.params.id);
@@ -53,7 +53,7 @@ router.delete('/:id', protect, async (req, res) => {
   }
 });
 
-// Admin: Get all comments
+
 router.get('/all', protect, authorize('admin'), async (req, res) => {
   try {
     const comments = await Comment.find()

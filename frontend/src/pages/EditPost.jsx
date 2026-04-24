@@ -15,7 +15,6 @@ export default function EditPost() {
     API.get(`/posts/${id}`)
       .then(res => {
         const p = res.data.post;
-        // Check permission
         if (user?.role !== 'admin' && p.author_id?._id !== user?._id) {
           navigate('/');
           return;
